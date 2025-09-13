@@ -333,6 +333,7 @@ section{
    max-width: 1200px;
    margin:0 auto;
    align-items: flex-start;
+   background-color: var(--white);
 }
 
 .show-products{
@@ -659,4 +660,8 @@ section{
       font-size:3rem;
 }
 
+}
+
+input.box, select.box {
+    text-transform: capitalize;
 }

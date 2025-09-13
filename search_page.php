@@ -35,7 +35,7 @@ if(isset($_POST['add_to_cart'])){
    <meta charset="UTF-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Search Page</title>
+   <title>Search Books</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
    <link rel="stylesheet" href="css/style.css">
 </head>
@@ -50,31 +50,32 @@ if(isset($_POST['add_to_cart'])){
         <img src="img/img1.jpg" alt="Slide 3">
         <img src="img/img7.jpg" alt="Slide 4">
     </div>
-   
 </div>
 
 <section class="search-form">
    <form action="" method="post">
-      <input type="text" name="search" placeholder="Search books..." class="box" required>
+      <input type="text" name="search" placeholder="Search by book title or author..." class="box" required>
       <input type="submit" name="submit" value="Search" class="btn">
    </form>
 </section>
 
 <section class="search-products" style="padding-top: 0;">
+ 
    <div class="box-container">
    <?php
    if(isset($_POST['submit'])){
       $search_item = trim($_POST['search']);
 
       // -------- Database Search ----------
-      $select_products = mysqli_query($conn, "SELECT * FROM products") or die('query failed');
-      $matched_products = [];
+      $search_item_db = mysqli_real_escape_string($conn, $search_item);
+      $select_products = mysqli_query($conn, "
+         SELECT * FROM products 
+         WHERE name LIKE '%$search_item_db%' OR author LIKE '%$search_item_db%'
+      ") or die('query failed');
 
+      $matched_products = [];
       while($row = mysqli_fetch_assoc($select_products)){
-         $distance = levenshtein(strtolower($search_item), strtolower($row['name']));
-         if($distance <= 3 || stripos($row['name'], $search_item) !== false){
-            $matched_products[] = $row;
-         }
+         $matched_products[] = $row;
       }
 
       // ---- Show Database Books ----
@@ -84,7 +85,8 @@ if(isset($_POST['add_to_cart'])){
       <form action="" method="post" class="box">
          <img src="uploaded_img/<?php echo $fetch_product['image']; ?>" alt="" class="image">
          <div class="name"><?php echo $fetch_product['name']; ?></div>
-         <div class="price">$<?php echo $fetch_product['price']; ?>/-</div>
+         <div class="author">By: <?php echo $fetch_product['author']; ?></div>
+         <div class="price"><?php echo $fetch_product['price']; ?>/-</div>
          <input type="number" class="qty" name="product_quantity" min="1" value="1">
          <input type="hidden" name="product_name" value="<?php echo $fetch_product['name']; ?>">
          <input type="hidden" name="product_price" value="<?php echo $fetch_product['price']; ?>">
@@ -96,12 +98,12 @@ if(isset($_POST['add_to_cart'])){
       }
 
       // -------- Google Books API Search ----------
-      $api_url = "https://www.googleapis.com/books/v1/volumes?q=intitle:".urlencode($search_item)."&maxResults=20";
+      $api_url = "https://www.googleapis.com/books/v1/volumes?q=".urlencode($search_item)."&maxResults=20";
       $api_response = file_get_contents($api_url);
       $api_data = json_decode($api_response, true);
 
       if(isset($api_data['items'])){
-         $exact_matches = [];
+         $api_books = [];
 
          foreach($api_data['items'] as $book){
             $title = $book['volumeInfo']['title'] ?? 'No Title';
@@ -109,8 +111,9 @@ if(isset($_POST['add_to_cart'])){
             $thumbnail = $book['volumeInfo']['imageLinks']['thumbnail'] ?? 'https://via.placeholder.com/150';
             $price = rand(10,50);
 
-            if(stripos($title, $search_item) !== false){
-               $exact_matches[] = [
+            // check title or author match
+            if(stripos($title, $search_item) !== false || stripos($authors, $search_item) !== false){
+               $api_books[] = [
                   'title' => $title,
                   'authors' => $authors,
                   'thumbnail' => $thumbnail,
@@ -120,14 +123,14 @@ if(isset($_POST['add_to_cart'])){
          }
 
          // ---- Show API Books ----
-         if(count($exact_matches) > 0){
-            foreach($exact_matches as $book){
+         if(count($api_books) > 0){
+            foreach($api_books as $book){
    ?>
       <form action="" method="post" class="box">
          <img src="<?php echo $book['thumbnail']; ?>" alt="" class="image">
          <div class="name"><?php echo $book['title']; ?></div>
-         <div class="price" style="font-size: 25px;"><?php echo $book['price']; ?>/-</div>
-         <div class="price" style="font-size: 20px;">By: <?php echo $book['authors']; ?></div>
+         <div class="author">By: <?php echo $book['authors']; ?></div>
+         <div class="price"><?php echo $book['price']; ?>/-</div>
          
          <input type="number" class="qty" name="product_quantity" min="1" value="1">
          <input type="hidden" name="product_name" value="<?php echo htmlspecialchars($book['title']); ?>">
@@ -137,12 +140,11 @@ if(isset($_POST['add_to_cart'])){
       </form>
    <?php
             }
-         }else{
-            echo '<p class="empty">No closely matching books found from API!</p>';
          }
       }
 
-      if(count($matched_products) == 0 && (!isset($api_data['items']) || count($exact_matches) == 0)){
+      // -------- No Results Message ----------
+      if(count($matched_products) == 0 && (!isset($api_books) || count($api_books) == 0)){
          echo '<p class="empty">No result found!</p>';
       }
 

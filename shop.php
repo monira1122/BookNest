@@ -8,7 +8,7 @@ if (!isset($user_id)) {
    header('location:login.php');
 }
 
-// cart add logic
+// ===================== CART ADD LOGIC =====================
 if (isset($_POST['add_to_cart'])) {
    $product_name = $_POST['product_name'];
    $product_price = $_POST['product_price'];
@@ -25,9 +25,18 @@ if (isset($_POST['add_to_cart'])) {
    }
 }
 
-// =================== API থেকে ডাটা আনা ===================
-// Pagination এর জন্য
-$limit = 40; // প্রতি পেজে 10 বই
+// ===================== CATEGORY FILTER =====================
+$selected_category = isset($_GET['category']) ? $_GET['category'] : 'all';
+
+if ($selected_category == 'all') {
+   $query = "SELECT * FROM products";
+} else {
+   $query = "SELECT * FROM products WHERE category = '$selected_category'";
+}
+$category_result = mysqli_query($conn, $query);
+
+// ===================== API BOOKS (Pagination সহ) =====================
+$limit = 40; // প্রতি পেজে 40 বই
 $page = isset($_GET['page']) ? (int)$_GET['page'] : 1;
 $startIndex = ($page - 1) * $limit;
 
@@ -36,6 +45,7 @@ $api_url = "https://www.googleapis.com/books/v1/volumes?q=book&startIndex={$star
 
 $response = file_get_contents($api_url);
 $total_items = 0;
+
 if ($response) {
    $data = json_decode($response, true);
    $total_items = $data['totalItems'] ?? 0;
@@ -43,7 +53,7 @@ if ($response) {
    if (isset($data['items'])) {
       foreach ($data['items'] as $item) {
          $api_books[] = [
-            'id' => $item['id'] ?? '', // নতুন যুক্ত
+            'id' => $item['id'] ?? '',
             'name' => $item['volumeInfo']['title'] ?? 'No Title',
             'author' => isset($item['volumeInfo']['authors'][0]) ? $item['volumeInfo']['authors'][0] : 'Unknown',
             'price' => rand(10, 50), // demo price
@@ -53,7 +63,7 @@ if ($response) {
    }
 }
 
-// মোট কয়টা পেজ হবে
+
 $total_pages = ceil($total_items / $limit);
 ?>
 <!DOCTYPE html>
@@ -63,44 +73,68 @@ $total_pages = ceil($total_items / $limit);
    <meta charset="UTF-8">
    <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>shop</title>
+   <title>Shop</title>
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
    <link rel="stylesheet" href="css/style.css">
-
+   
 </head>
 
 <body>
    <?php include 'header.php'; ?>
 
+   <!-- CATEGORY FILTER BUTTONS -->
+   <div class="category-buttons">
+      <a href="shop.php?category=all">All</a>
+      <a href="shop.php?category=Science">Science</a>
+      <a href="shop.php?category=Comics">Comics</a>
+      <a href="shop.php?category=Technology">Technology</a>
+      <a href="shop.php?category=Fiction">Fiction</a>
+      <a href="shop.php?category=Thriller">Thriller</a>
+      <a href="shop.php?category=History">History</a>
+      <a href="shop.php?category=Educational">Educational</a>
+      <a href="shop.php?category=Adventure">Adventure</a>
+      <a href="shop.php?category=Poetry">Poetry</a>
+      <a href="shop.php?category=Fantasy">Fantasy</a>
 
+   </div>
 
    <section class="products">
-      <h1 class="title">All Books</h1>
+      <h1 class="title">
+         <?php echo ($selected_category == 'all') ? "All Books" : $selected_category . " Books"; ?>
+      </h1>
+
       <div class="box-container">
+<!-- Database book-->
+<?php
+if (mysqli_num_rows($category_result) > 0) {
+   while ($fetch_products = mysqli_fetch_assoc($category_result)) {
+?>
+      <form action="" method="post" class="box">
+         <img class="image" src="uploaded_img/<?php echo $fetch_products['image']; ?>" alt="">
+         <div class="name"><?php echo $fetch_products['name']; ?></div>
+         <div class="author">By: <?php echo $fetch_products['author']; ?></div> <!-- Author added -->
+         <div class="price"><?php echo $fetch_products['price']; ?>/-</div>
+         <input type="number" min="1" name="product_quantity" value="1" class="qty">
+         <input type="hidden" name="product_name" value="<?php echo $fetch_products['name']; ?>">
+         <input type="hidden" name="product_price" value="<?php echo $fetch_products['price']; ?>">
+         <input type="hidden" name="product_image" value="<?php echo $fetch_products['image']; ?>">
+         <input type="submit" value="add to cart" name="add_to_cart" class="btn">
+         <a href="book-details.php?id=<?php echo $fetch_products['id']; ?>" class="btn">View Details</a>
+      </form>
+<?php
+   }
+} else {
+   echo "<p class='empty'>No books found in this category!</p>";
+}
+?>
 
-         <!-- Database থেকে বই -->
-         <?php
-         $select_products = mysqli_query($conn, "SELECT * FROM products") or die('query failed');
-         if (mysqli_num_rows($select_products) > 0) {
-            while ($fetch_products = mysqli_fetch_assoc($select_products)) {
-         ?>
-               <form action="" method="post" class="box">
-                  <img class="image" src="uploaded_img/<?php echo $fetch_products['image']; ?>" alt="">
-                  <div class="name"><?php echo $fetch_products['name']; ?></div>
-                  <div class="price"><?php echo $fetch_products['price']; ?>/-</div>
-                  <input type="number" min="0" name="product_quantity" value="0" class="qty">
-                  <input type="hidden" name="product_name" value="<?php echo $fetch_products['name']; ?>">
-                  <input type="hidden" name="product_price" value="<?php echo $fetch_products['price']; ?>">
-                  <input type="hidden" name="product_image" value="<?php echo $fetch_products['image']; ?>">
-                  <input type="submit" value="add to cart" name="add_to_cart" class="btn">
-                  <a href="book-details.php?id=<?php echo $fetch_products['id']; ?>" class="btn">View Details</a>
-               </form>
-         <?php
-            }
-         }
-         ?>
+      </div>
 
-         <!-- API থেকে বই -->
+      <hr style="margin: 30px 0;">
+
+      <!-- API book -->
+      <h1 class="title">API Books</h1>
+      <div class="box-container">
          <?php
          if (!empty($api_books)) {
             foreach ($api_books as $book) {
@@ -110,27 +144,24 @@ $total_pages = ceil($total_items / $limit);
                   <div class="name"><?php echo $book['name']; ?></div>
                   <div class="author">By: <?php echo $book['author']; ?></div>
                   <div class="price"><?php echo $book['price']; ?>/-</div>
-                  <input type="number" min="0" name="product_quantity" value="0" class="qty">
+                  <input type="number" min="1" name="product_quantity" value="1" class="qty">
                   <input type="hidden" name="product_name" value="<?php echo $book['name']; ?>">
                   <input type="hidden" name="product_price" value="<?php echo $book['price']; ?>">
                   <input type="hidden" name="product_image" value="<?php echo $book['image']; ?>">
                   <input type="submit" value="add to cart" name="add_to_cart" class="btn">
                   <a href="book-details.php?id=<?php echo $book['id']; ?>&source=api" class="btn">View Details</a>
                </form>
-
          <?php
             }
          } else {
             echo "<p class='empty'>No books found from API!</p>";
          }
          ?>
-
+      </div>
 
    </section>
 
-<?php require_once('footer.php'); ?>
- 
+   <?php include 'footer.php'; ?>
    <script src="js/script.js"></script>
 </body>
-
 </html>

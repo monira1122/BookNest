@@ -25,6 +25,7 @@ if(!isset($user_id)){
 
    <!-- custom css file link  -->
    <link rel="stylesheet" href="css/style.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
 </head>
 <body>
@@ -61,11 +62,180 @@ if(!isset($user_id)){
 
 </section>
 
+<section class="reviews">
+
+   <h1 class="title">client's reviews</h1>
+
+   <div class="box-container">
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/pic-2.png" alt="">
+         <p>I recently bought a book from BookNest and the process was really smooth.My order was delivered quickly, and overall I’m very satisfied with the service.
+</p>
+         <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+         </div>
+         <h3>Maria</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/pic-1.png" alt="">
+         <p>I recently bought a book from BookNest and the process was really smooth.My order was delivered quickly, and overall I’m very satisfied with the service.
+</p>
+         <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+         </div>
+         <h3>John deo</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/pic-3.png" alt="">
+         <p>I recently bought a book from BookNest and the process was really smooth.My order was delivered quickly, and overall I’m very satisfied with the service.
+</p>
+         <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+         </div>
+         <h3>Jacky</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/pic-4.png" alt="">
+         <p>I recently bought a book from BookNest and the process was really smooth.My order was delivered quickly, and overall I’m very satisfied with the service.
+</p>
+         <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+         </div>
+         <h3>Natalia</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/pic-5.png" alt="">
+         <p>I recently bought a book from BookNest and the process was really smooth.My order was delivered quickly, and overall I’m very satisfied with the service.
+</p>
+         <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+         </div>
+         <h3>Charlie</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/pic-6.png" alt="">
+         <p>I recently bought a book from BookNest and the process was really smooth.My order was delivered quickly, and overall I’m very satisfied with the service.
+</p>
+         <div class="stars">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+         </div>
+         <h3>Luci</h3>
+      </div>
+
+   </div>
+
+</section>
+
+<section class="authors" data-aos="fade-up" data-aos-delay="20">
+
+   <h1 class="title">great authors</h1>
+
+   <div class="box-container" >
+
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/author-2.jpg" alt="">
+         <div class="share">
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-linkedin"></a>
+         </div>
+         <h3>Ave Gomes</h3>
+      </div>
+      
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/humayun_ahmed-transformed.jpeg" alt="">
+         <div class="share">
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-linkedin"></a>
+         </div>
+         <h3>Humayun Ahmed</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/author-4.jpg" alt="">
+         <div class="share">
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-linkedin"></a>
+         </div>
+         <h3>Victoria</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/author-5.jpg" alt="">
+         <div class="share">
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-linkedin"></a>
+         </div>
+         <h3>Mark Devid</h3>
+      </div>
+
+      <div class="box" data-aos="fade-up" data-aos-delay="20">
+         <img src="img/author-6.jpg" alt="">
+         <div class="share">
+            <a href="#" class="fab fa-facebook-f"></a>
+            <a href="#" class="fab fa-twitter"></a>
+            <a href="#" class="fab fa-instagram"></a>
+            <a href="#" class="fab fa-linkedin"></a>
+         </div>
+         <h3>Richard Belly</h3>
+      </div>
+
+   </div>
+
+</section>
+
 
 <?php include 'footer.php'; ?>
 
 <!-- custom js file link  -->
+<!-- custom js file link  -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 <script src="js/script.js"></script>
+<script>
+   AOS.init({
+      duration: 2000,
+      once: false
+   });
+</script>
 
 </body>
 </html>

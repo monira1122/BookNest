@@ -10,10 +10,13 @@ if(!isset($admin_id)){
    header('location:login.php');
 };
 
+// ------------------ Add Product ------------------
 if(isset($_POST['add_product'])){
 
    $name = mysqli_real_escape_string($conn, $_POST['name']);
    $price = $_POST['price'];
+   $category = mysqli_real_escape_string($conn, $_POST['category']);
+   $author = mysqli_real_escape_string($conn, $_POST['author']);
    $image = $_FILES['image']['name'];
    $image_size = $_FILES['image']['size'];
    $image_tmp_name = $_FILES['image']['tmp_name'];
@@ -24,7 +27,7 @@ if(isset($_POST['add_product'])){
    if(mysqli_num_rows($select_product_name) > 0){
       $message[] = 'product name already added';
    }else{
-      $add_product_query = mysqli_query($conn, "INSERT INTO `products`(name, price, image) VALUES('$name', '$price', '$image')") or die('query failed');
+      $add_product_query = mysqli_query($conn, "INSERT INTO `products`(name, price, category, author, image) VALUES('$name', '$price', '$category', '$author', '$image')") or die('query failed');
 
       if($add_product_query){
          if($image_size > 2000000){
@@ -39,6 +42,7 @@ if(isset($_POST['add_product'])){
    }
 }
 
+// ------------------ Delete Product ------------------
 if(isset($_GET['delete'])){
    $delete_id = $_GET['delete'];
    $delete_image_query = mysqli_query($conn, "SELECT image FROM `products` WHERE id = '$delete_id'") or die('query failed');
@@ -48,13 +52,16 @@ if(isset($_GET['delete'])){
    header('location:admin_products.php');
 }
 
+// ------------------ Update Product ------------------
 if(isset($_POST['update_product'])){
 
    $update_p_id = $_POST['update_p_id'];
    $update_name = $_POST['update_name'];
    $update_price = $_POST['update_price'];
+   $update_category = $_POST['update_category'];
+   $update_author = $_POST['update_author'];
 
-   mysqli_query($conn, "UPDATE `products` SET name = '$update_name', price = '$update_price' WHERE id = '$update_p_id'") or die('query failed');
+   mysqli_query($conn, "UPDATE `products` SET name='$update_name', price='$update_price', category='$update_category', author='$update_author' WHERE id='$update_p_id'") or die('query failed');
 
    $update_image = $_FILES['update_image']['name'];
    $update_image_tmp_name = $_FILES['update_image']['tmp_name'];
@@ -98,7 +105,6 @@ if(isset($_POST['update_product'])){
 <?php include 'admin_header.php'; ?>
 
 <!-- product CRUD section starts  -->
-
 <section class="add-products">
 
    <h1 class="title">shop products</h1>
@@ -107,16 +113,34 @@ if(isset($_POST['update_product'])){
       <h3>add product</h3>
       <input type="text" name="name" class="box" placeholder="enter product name" required>
       <input type="number" min="0" name="price" class="box" placeholder="enter product price" required>
+      
+      <!-- Category dropdown -->
+      <select name="category" class="box" required>
+         <option value="" disabled selected>Select category</option>
+         <option value="Science Fiction">Science Fiction</option>
+         <option value="Thriller">Thriller</option>
+         <option value="Comedy">Comedy</option>
+         <option value="Romance">Romance</option>
+         <option value="Mystery">Mystery</option>
+         <option value="Fantasy">Fantasy</option>
+         <option value="Poetry">Poetry</option>
+         <option value="Educational">Educational</option>
+         <option value="History">History</option>
+         <option value="Adventure">Adventure</option>
+
+      </select>
+
+      <!-- Author input -->
+      <input type="text" name="author" class="box" placeholder="enter author name" required>
+
       <input type="file" name="image" accept="image/jpg, image/jpeg, image/png" class="box" required>
       <input type="submit" value="add product" name="add_product" class="btn">
    </form>
 
 </section>
-
 <!-- product CRUD section ends -->
 
 <!-- show products  -->
-
 <section class="show-products">
 
    <div class="box-container">
@@ -130,6 +154,8 @@ if(isset($_POST['update_product'])){
          <img src="uploaded_img/<?php echo $fetch_products['image']; ?>" alt="">
          <div class="name"><?php echo $fetch_products['name']; ?></div>
          <div class="price"><?php echo $fetch_products['price']; ?>/-</div>
+         <div class="category">Category: <?php echo $fetch_products['category']; ?></div>
+         <div class="author">Author: <?php echo $fetch_products['author']; ?></div>
          <a href="admin_products.php?update=<?php echo $fetch_products['id']; ?>" class="option-btn">update</a>
          <a href="admin_products.php?delete=<?php echo $fetch_products['id']; ?>" class="delete-btn" onclick="return confirm('delete this product?');">delete</a>
       </div>
@@ -143,6 +169,7 @@ if(isset($_POST['update_product'])){
 
 </section>
 
+<!-- Edit product form -->
 <section class="edit-product-form">
 
    <?php
@@ -158,6 +185,20 @@ if(isset($_POST['update_product'])){
       <img src="uploaded_img/<?php echo $fetch_update['image']; ?>" alt="">
       <input type="text" name="update_name" value="<?php echo $fetch_update['name']; ?>" class="box" required placeholder="enter product name">
       <input type="number" name="update_price" value="<?php echo $fetch_update['price']; ?>" min="0" class="box" required placeholder="enter product price">
+
+      <!-- Update Category -->
+      <select name="update_category" class="box" required>
+         <option value="" disabled>Select category</option>
+         <option value="Science Fiction" <?php if($fetch_update['category']=='Science Fiction') echo 'selected'; ?>>Science Fiction</option>
+         <option value="Thriller" <?php if($fetch_update['category']=='Thriller') echo 'selected'; ?>>Thriller</option>
+         <option value="Comedy" <?php if($fetch_update['category']=='Comedy') echo 'selected'; ?>>Comedy</option>
+         <option value="Romance" <?php if($fetch_update['category']=='Romance') echo 'selected'; ?>>Romance</option>
+         <option value="Mystery" <?php if($fetch_update['category']=='Mystery') echo 'selected'; ?>>Mystery</option>
+      </select>
+
+      <!-- Update Author -->
+      <input type="text" name="update_author" value="<?php echo $fetch_update['author']; ?>" class="box" required placeholder="enter author name">
+
       <input type="file" class="box" name="update_image" accept="image/jpg, image/jpeg, image/png">
       <input type="submit" value="update" name="update_product" class="btn">
       <input type="reset" value="Cancel" id="close-update" class="cancel-btn">
@@ -171,12 +212,6 @@ if(isset($_POST['update_product'])){
    ?>
 
 </section>
-
-
-
-
-
-
 
 <!-- custom admin js file link  -->
 <script src="js/admin_script.js"></script>

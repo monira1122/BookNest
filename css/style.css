@@ -433,7 +433,6 @@ section{
    box-shadow: var(--box-shadow);
    padding:2rem;
    text-align: center;
-   
    position: relative;
 }
 
@@ -445,6 +444,7 @@ section{
    padding:1rem 0;
    font-size: 2.5rem;
    color:var(--black);
+   text-transform: capitalize;
 }
 
 .products .box-container .box .qty{
@@ -568,9 +568,15 @@ section{
    background-color: var(--white);
    box-shadow: var(--box-shadow);
    border:var(--border);
-   border-radius: .5rem;
+   border-radius: 1.5rem;
    text-align: center;
    padding:2rem;
+   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.reviews .box-container .box:hover{
+   transform: translateY(-4px);
+   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
 .reviews .box-container .box img{
@@ -623,7 +629,14 @@ section{
    border:var(--border);
    box-shadow: var(--box-shadow);
    overflow: hidden;
-   border-radius: .5rem;
+   border-radius: 1.5rem;
+   box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.authors .box-container .box:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+
 }
 
 .authors .box-container .box img{
@@ -1107,7 +1120,7 @@ section{
    flex-direction: column;
    justify-content: flex-start;
    align-items: center;
-   min-height: 400px; /* সব বক্সের জন্য এক রকম উচ্চতা */
+   min-height: 400px; 
    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
 }
 
@@ -1127,24 +1140,30 @@ section{
 
 /* Name */
 .search-products .box-container .box .name {
-   font-size: 1.2rem;
+   font-size: 1.8rem;
    font-weight: 600;
    color: #333;
    margin-bottom: 8px;
-   min-height: 50px; /* সব বক্সে নামের জন্য একই জায়গা */
+   min-height: 50px; 
    display: flex;
    justify-content: center;
    align-items: center;
    text-align: center;
+   
+}
+
+.search-products .box-container .box .author {
+font-size: 1.5rem;
 }
 
 /* Price */
 .search-products .box-container .box .price {
-   font-size: 1.05rem;
+   font-size: 2rem;
    color: #0e0d0d;
    font-weight: bold;
    margin-bottom: 10px;
-   min-height: 22px; /* সব বক্সে দাম একই জায়গা নেবে */
+   min-height: 22px; 
+   
 }
 
 /* Quantity Input */
@@ -1168,7 +1187,7 @@ section{
    cursor: pointer;
    border: none;
    transition: background 0.3s ease;
-   margin-top: auto; /* সব বাটন নিচে থাকবে */
+   margin-top: auto; 
    width: 90%;
    transition: all 0.3s ease;
 }
@@ -1322,7 +1341,7 @@ section{
 
 }
 
-/* products section এর জন্য অতিরিক্ত CSS */
+/* products section  CSS */
 
 .products .box-container {
    display: grid;
@@ -1340,7 +1359,7 @@ section{
    padding: 15px;
    text-align: center;
    box-shadow: 0 6px 16px rgba(20, 184, 166, 0.3);
-   transition: all 0.3s ease; /* shadow & transform smoothly আসবে */
+   transition: all 0.3s ease; 
    overflow: hidden;
    display: flex;
    flex-direction: column;
@@ -1349,8 +1368,8 @@ section{
 }
 
 .products .box:hover {
-   transform: translateY(-8px); /* hover করলে একটু উপরে উঠবে */
-   box-shadow: 0 14px 27px rgba(0, 0, 0, 0.25); /* hover shadow */
+   transform: translateY(-8px); 
+   box-shadow: 0 14px 27px rgba(0, 0, 0, 0.25); 
 }
 
 
@@ -1365,6 +1384,7 @@ section{
 .products .box .name {
    font-size: 18px;
    font-weight: 600;
+   
    margin-bottom: 8px;
    color: #333;
    line-height: 1.3;
@@ -1441,26 +1461,6 @@ section{
    border: 1px solid var(--purple);
 }
 
-/* Pagination স্টাইল */
-.pagination {
-   display: flex;
-   justify-content: center;
-   margin-top: 30px;
-   gap: 10px;
-}
-
-.pagination .btn {
-   padding: 1rem 3rem;
-   background: var(--purple);
-   color: white;
-   border-radius: 15px;
-}
-
-.pagination .btn:hover {
-   background: var(--white);
-   border: 1px solid var(--purple);
-   color: var(--purple);
-}
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
@@ -1602,3 +1602,24 @@ section{
     100% { opacity: 0; transform: translate(-100%);}
 
 }
+
+      .category-buttons {
+         text-align: center;
+         margin: 20px 0;
+      }
+      .category-buttons a {
+         display: inline-block;
+         padding: 10px 25px;
+         margin: 5px;
+         background-color: #14b8a6;
+         color: #fff;
+         border-radius: 5px;
+         text-decoration: none;
+         font-weight: bold;
+         transition: 0.3s;
+         box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      }
+      .category-buttons a:hover {
+         background-color: #0d9488;
+         transform: translateY(-3px);
+      }
